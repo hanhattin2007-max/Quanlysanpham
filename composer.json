@@ -1,0 +1,8 @@
+{
+    "name": "local/quanlysanpham",
+    "description": "Quản lý cửa hàng văn phòng phẩm",
+    "license": "proprietary",
+    "require": {
+        "phpmailer/phpmailer": "^7.0"
+    }
+}
