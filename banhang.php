@@ -14,16 +14,48 @@ if (!isset($cacKieuSapXep[$sapXep])) {
     $sapXep = 'name_asc';
 }
 $thuTuSapXep = $cacKieuSapXep[$sapXep];
-$tuKhoaTimKiem = '%' . $tuKhoa . '%';
-$stmt = $conn->prepare('SELECT COUNT(*) AS TongSo FROM SanPham WHERE (MaSP LIKE ? OR TenSP LIKE ?) AND SoLuong > 0');
-$stmt->bind_param('ss', $tuKhoaTimKiem, $tuKhoaTimKiem);
+$cacTuKhoa = $tuKhoa === '' ? [] : preg_split('/\s+/u', $tuKhoa, -1, PREG_SPLIT_NO_EMPTY);
+if (count($cacTuKhoa) === 0) {
+    $dieuKienTimKiem = '1 = 1';
+    $thamSoTimKiem = [];
+    $loaiThamSo = '';
+} else {
+    $cacDieuKien = [];
+    $thamSoTimKiem = [];
+    foreach ($cacTuKhoa as $tu) {
+        $cacDieuKien[] = '(MaSP LIKE ? OR TenSP LIKE ?)';
+        $thamSoTimKiem[] = '%' . $tu . '%';
+        $thamSoTimKiem[] = '%' . $tu . '%';
+    }
+    $dieuKienTimKiem = '(' . implode(' OR ', $cacDieuKien) . ')';
+    $loaiThamSo = str_repeat('s', count($thamSoTimKiem));
+}
+$stmt = $conn->prepare('SELECT COUNT(*) AS TongSo FROM SanPham WHERE ' . $dieuKienTimKiem . ' AND SoLuong > 0');
+if ($thamSoTimKiem) {
+    $thamSoLienKet = [$loaiThamSo];
+    foreach ($thamSoTimKiem as $viTri => $giaTri) {
+        $thamSoLienKet[] = &$thamSoTimKiem[$viTri];
+    }
+    call_user_func_array([$stmt, 'bind_param'], $thamSoLienKet);
+}
 $stmt->execute();
 $tongSoSanPham = (int) $stmt->get_result()->fetch_assoc()['TongSo'];
 $tongSoTrang = max(1, (int) ceil($tongSoSanPham / $soSanPhamMoiTrang));
 $trangHienTai = min($trangHienTai, $tongSoTrang);
 $viTriBatDau = ($trangHienTai - 1) * $soSanPhamMoiTrang;
-$stmt = $conn->prepare('SELECT MaSP, TenSP, SoLuong, DonGia, HinhAnh FROM SanPham WHERE (MaSP LIKE ? OR TenSP LIKE ?) AND SoLuong > 0 ORDER BY ' . $thuTuSapXep . ' LIMIT ? OFFSET ?');
-$stmt->bind_param('ssii', $tuKhoaTimKiem, $tuKhoaTimKiem, $soSanPhamMoiTrang, $viTriBatDau);
+$stmt = $conn->prepare('SELECT MaSP, TenSP, SoLuong, DonGia, HinhAnh FROM SanPham WHERE ' . $dieuKienTimKiem . ' AND SoLuong > 0 ORDER BY ' . $thuTuSapXep . ' LIMIT ? OFFSET ?');
+if ($thamSoTimKiem) {
+    $loaiLienKet = $loaiThamSo . 'ii';
+    $thamSoLienKet = [$loaiLienKet];
+    foreach ($thamSoTimKiem as $viTri => $giaTri) {
+        $thamSoLienKet[] = &$thamSoTimKiem[$viTri];
+    }
+    $thamSoLienKet[] = &$soSanPhamMoiTrang;
+    $thamSoLienKet[] = &$viTriBatDau;
+    call_user_func_array([$stmt, 'bind_param'], $thamSoLienKet);
+} else {
+    $stmt->bind_param('ii', $soSanPhamMoiTrang, $viTriBatDau);
+}
 $stmt->execute();
 $products = $stmt->get_result();
 $soLuongGioHang = array_sum($_SESSION['gio_hang'] ?? []);
@@ -155,9 +187,9 @@ unset($_SESSION['thongbao_gio_hang']);
             </div>
             <div class="row row-cols-2 row-cols-lg-4 g-3 mt-1">
                 <div class="col"><a class="category-link" style="--category-accent:#e57058" href="banhang.php?q=<?php echo rawurlencode('bút'); ?>">Bút viết<span>Tìm bút cho nét chữ của bạn &rarr;</span></a></div>
-                <div class="col"><a class="category-link" style="--category-accent:#3f8f83" href="banhang.php?q=<?php echo rawurlencode('tập'); ?>">Sổ tay &amp; tập<span>Ghi lại điều đáng nhớ &rarr;</span></a></div>
-                <div class="col"><a class="category-link" style="--category-accent:#d39a45" href="banhang.php?q=<?php echo rawurlencode('compa'); ?>">Dụng cụ học tập<span>Sẵn sàng cho giờ học &rarr;</span></a></div>
-                <div class="col"><a class="category-link" style="--category-accent:#6984bb" href="banhang.php?q=<?php echo rawurlencode('combo'); ?>">Đồ dùng văn phòng<span>Giữ góc làm việc ngăn nắp &rarr;</span></a></div>
+                <div class="col"><a class="category-link" style="--category-accent:#3f8f83" href="banhang.php?q=<?php echo rawurlencode('tập sổ'); ?>">Sổ tay &amp; tập<span>Ghi lại điều đáng nhớ &rarr;</span></a></div>
+                <div class="col"><a class="category-link" style="--category-accent:#d39a45" href="banhang.php">Dụng cụ học tập<span>Sẵn sàng cho giờ học &rarr;</span></a></div>
+                <div class="col"><a class="category-link" style="--category-accent:#6984bb" href="banhang.php?q=<?php echo rawurlencode('văn phòng'); ?>">Đồ dùng văn phòng<span>Giữ góc làm việc ngăn nắp &rarr;</span></a></div>
             </div>
         </section>
 
