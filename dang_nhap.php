@@ -43,7 +43,7 @@ $daCoAdmin = soLuongAdmin() > 0;
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Đăng nhập | Ba Tê</title>
+    <title>Đăng nhập | NovaPhone</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -80,17 +80,17 @@ $daCoAdmin = soLuongAdmin() > 0;
 <body>
     <header class="login-header">
         <div class="container d-flex justify-content-between align-items-center">
-            <a class="d-flex align-items-center gap-2 text-decoration-none" href="banhang.php" aria-label="Ba Tê - Trang chủ">
-                <span class="brand-mark">BT</span><span class="brand-name">Ba Tê</span>
+            <a class="d-flex align-items-center gap-2 text-decoration-none" href="banhang.php" aria-label="NovaPhone - Trang chủ">
+                <span class="brand-mark">NP</span><span class="brand-name">NovaPhone</span>
             </a>
             <a class="btn btn-outline-primary" href="banhang.php">Về cửa hàng</a>
         </div>
     </header>
     <main class="login-main">
         <section class="login-panel" aria-labelledby="loginTitle">
-            <div class="login-mark" aria-hidden="true">BT</div>
+            <div class="login-mark" aria-hidden="true">NP</div>
             <h1 id="loginTitle">Chào mừng trở lại</h1>
-            <p class="login-intro">Đăng nhập vào tài khoản Ba Tê của bạn.</p>
+            <p class="login-intro">Đăng nhập vào tài khoản NovaPhone của bạn.</p>
             <form id="loginForm" method="POST" action="dang_nhap.php">
                 <input type="hidden" name="csrf_token" value="<?php echo e(tokenCsrf()); ?>">
                 <?php if ($loiDangNhap !== ''): ?>

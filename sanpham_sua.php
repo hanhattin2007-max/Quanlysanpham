@@ -44,7 +44,13 @@ if (!$product) {
                     <input class="form-control" type="file" id="hinhanh" name="hinhanh" accept="image/jpeg,image/png,image/gif,image/webp">
                     <div class="form-text">Để trống nếu muốn giữ ảnh hiện tại. JPG, PNG, GIF hoặc WEBP; tối đa 5 MB.</div>
                     <?php if (!empty($product['HinhAnh'])): ?>
-                        <img src="<?php echo e($product['HinhAnh']); ?>" alt="Ảnh hiện tại" class="mt-2" style="width: 96px; height: 96px; object-fit: cover;">
+                        <div class="mt-3" id="anhHienTai">
+                            <img id="anhSanPham" src="<?php echo e($product['HinhAnh']); ?>" alt="Ảnh hiện tại" class="rounded border" style="width: 120px; height: 120px; object-fit: contain;">
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" id="xoaAnh" name="xoa_anh" value="1">
+                                <label class="form-check-label" for="xoaAnh">Xóa ảnh hiện tại</label>
+                            </div>
+                        </div>
                     <?php endif; ?>
                 </div>
                 <button class="btn btn-warning" type="submit">Lưu thay đổi</button>
@@ -52,5 +58,36 @@ if (!$product) {
             </form>
         </div>
     </main>
+    <script>
+        var inputAnh = document.getElementById('hinhanh');
+        var anhSanPham = document.getElementById('anhSanPham');
+        var xoaAnh = document.getElementById('xoaAnh');
+
+        inputAnh.addEventListener('change', function () {
+            var file = inputAnh.files && inputAnh.files[0];
+            if (!file) {
+                return;
+            }
+            if (xoaAnh) {
+                xoaAnh.checked = false;
+            }
+            if (anhSanPham) {
+                anhSanPham.src = URL.createObjectURL(file);
+            }
+        });
+
+        if (xoaAnh) {
+            xoaAnh.addEventListener('change', function () {
+                if (xoaAnh.checked) {
+                    inputAnh.value = '';
+                    if (anhSanPham) {
+                        anhSanPham.style.opacity = '.35';
+                    }
+                } else if (anhSanPham) {
+                    anhSanPham.style.opacity = '1';
+                }
+            });
+        }
+    </script>
 </body>
 </html>

@@ -151,7 +151,7 @@ unset($_SESSION['thongbao_gio_hang']);
     </main>
     <footer class="mt-4 py-4 text-white" style="background: #102b4c;">
         <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
-            <span>Ba Tê | Văn phòng phẩm</span>
+            <span>NovaPhone | Điện thoại chính hãng</span>
             <span>Liên hệ: <a class="text-white" href="mailto:trungqh27@gmail.com">trungqh27@gmail.com</a></span>
         </div>
     </footer>

@@ -209,7 +209,7 @@ foreach ($_SESSION['gio_hang'] ?? [] as $id => $quantity) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Giao hàng và thanh toán | Ba Tê</title>
+    <title>Giao hàng và thanh toán | NovaPhone</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -395,7 +395,7 @@ foreach ($_SESSION['gio_hang'] ?? [] as $id => $quantity) {
     </main>
     <footer class="checkout-footer mt-4 py-4">
         <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
-            <span>Ba Tê | Văn phòng phẩm</span>
+            <span>NovaPhone | Điện thoại chính hãng</span>
             <span>Hỗ trợ: <a href="mailto:trungtt.25ite@vku.udn.vn">trungtt.25ite@vku.udn.vn</a></span>
         </div>
     </footer>

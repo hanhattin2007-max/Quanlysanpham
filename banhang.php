@@ -35,56 +35,82 @@ unset($_SESSION['thongbao_gio_hang']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ba Tê | Văn phòng phẩm cho mỗi ngày</title>
+    <title>iPhone House | Cửa hàng iPhone chính hãng</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        :root { --shop-blue: #164a91; --shop-blue-dark: #102b4c; --shop-sky: #edf4fb; --shop-ink: #202b38; --shop-muted: #687789; --shop-line: #e3e9ef; --shop-coral: #e57058; }
+        :root { --shop-blue: #f56820; --shop-blue-dark: #202124; --shop-sky: #fff4ec; --shop-ink: #202124; --shop-muted: #687789; --shop-line: #e8e8e8; --shop-coral: #f56820; }
         * { letter-spacing: 0; }
-        body { background: #fff; color: var(--shop-ink); font-family: "Manrope", sans-serif; font-size: 17px; }
-        .announcement { background: var(--shop-blue-dark); color: #fff; font-size: .9rem; }
-        .announcement .container { min-height: 32px; }
-        .site-header { background: #fff; border-bottom: 1px solid var(--shop-line); }
-        .site-header .container { min-height: 76px; }
-        .brand-mark { width: 42px; height: 42px; border-radius: 10px; background: var(--shop-blue); color: #fff; display: inline-grid; place-items: center; font-size: .95rem; font-weight: 800; }
+        body { background-color: #f5f7fb; background-image: radial-gradient(circle at 12% 8%, #dcecff 0, transparent 24%), radial-gradient(circle at 88% 18%, #eee3ff 0, transparent 22%), linear-gradient(180deg, #fbfcff 0, #f5f7fb 46%, #f2f4f8 100%); background-attachment: fixed; color: var(--shop-ink); font-family: "Manrope", sans-serif; font-size: 16px; }
+        .container { max-width: 1180px; }
+        .announcement { background: linear-gradient(90deg, #101727, #182a55 52%, #3d246c); color: #fff; font-size: .82rem; }
+        .announcement .container { min-height: 34px; }
+        .site-header { position: sticky; top: 0; z-index: 1020; background: rgba(255,255,255,.88); border-bottom: 1px solid #e7eaf1; box-shadow: 0 8px 26px #23304c12; backdrop-filter: blur(16px); }
+        .site-header .container { min-height: 68px; }
+        .brand-mark { width: 42px; height: 42px; border-radius: 12px; background: #f56820; color: #fff; display: inline-grid; place-items: center; font-size: .95rem; font-weight: 800; box-shadow: 0 5px 12px #f5682033; }
         .brand-name { color: var(--shop-blue-dark); font-size: 1.4rem; font-weight: 800; }
-        .shop-nav a { color: #465466; font-size: 1rem; font-weight: 700; text-decoration: none; }
+        .shop-nav a { color: #465466; font-size: .94rem; font-weight: 700; text-decoration: none; }
+        .shop-nav a { transition: color .16s ease; }
         .shop-nav a:hover { color: var(--shop-blue); }
-        .shop-search { max-width: 390px; }
-        .shop-search .form-control { min-height: 42px; border-color: #e3e9ef; background: #f7f9fc; }
+        .shop-search { max-width: 360px; }
+        .shop-search .form-control { min-height: 42px; border-color: #e3e9ef; border-radius: 10px 0 0 10px; background: #f7f9fc; }
+        .shop-search .btn { border-radius: 0 10px 10px 0; }
         .shop-search .form-control:focus { background: #fff; box-shadow: 0 0 0 .2rem #164a9120; }
-        .hero { min-height: 420px; position: relative; overflow: hidden; color: #fff; background: #42637f url("uploads/1794355516628.jpg") center 48% / cover no-repeat; }
-        .hero::before { content: ""; position: absolute; inset: 0; background: rgba(13, 35, 58, .48); }
-        .hero-content { min-height: 420px; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 48px; padding-bottom: 48px; }
-        .hero-kicker { color: #d9e8ff; font-size: .9rem; font-weight: 800; text-transform: uppercase; }
-        .hero h1 { max-width: 620px; font-size: 4rem; line-height: 1.08; font-weight: 800; }
-        .hero p { max-width: 520px; color: #edf3fa; font-size: 1.15rem; line-height: 1.65; }
-        .hero .btn { padding: .85rem 1.25rem; font-size: 1.02rem; font-weight: 800; }
-        .hero-note { position: absolute; right: 12px; bottom: 24px; padding: 14px 18px; max-width: 290px; border-left: 3px solid #f1bd59; background: rgba(16, 43, 76, .86); font-size: .95rem; line-height: 1.55; }
-        .benefit-row { border-bottom: 1px solid var(--shop-line); }
-        .benefit { min-height: 88px; display: flex; align-items: center; gap: 14px; color: var(--shop-muted); font-size: .98rem; }
-        .benefit small { font-size: .88rem; }
-        .benefit-icon { color: var(--shop-blue); font-size: 1.25rem; font-weight: 800; }
-        .section-kicker { color: var(--shop-blue); font-size: .86rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-        .section-heading { color: var(--shop-blue-dark); font-size: 2.35rem; font-weight: 800; }
-        .category-link { min-height: 102px; display: flex; flex-direction: column; justify-content: center; padding: 16px 18px; border: 1px solid var(--shop-line); border-top: 3px solid var(--category-accent, var(--shop-blue)); color: var(--shop-ink); font-size: 1.12rem; font-weight: 750; text-decoration: none; transition: background .16s ease, transform .16s ease; }
-        .category-link:hover { background: var(--shop-sky); transform: translateY(-2px); color: var(--shop-blue); }
-        .category-link span { color: var(--shop-muted); font-size: .92rem; font-weight: 500; }
-        .shop-intro { background: var(--shop-sky); border-left: 4px solid var(--shop-blue); }
-        .product-card { overflow: hidden; border: 1px solid var(--shop-line); transition: transform .18s ease, box-shadow .18s ease; }
-        .product-card:hover { transform: translateY(-3px); box-shadow: 0 9px 24px #102b4c16; }
-        .product-image { height: 190px; object-fit: contain; background: #f4f7fa; padding: 12px; }
-        .product-name { min-height: 3rem; font-size: 1.08rem; line-height: 1.4; font-weight: 750; }
-        .product-card .btn { font-size: .96rem; font-weight: 700; }
-        .shop-footer { background: var(--shop-blue-dark); color: #fff; }
+        .hero { width: min(calc(100% - 32px), 1180px); position: relative; overflow: hidden; margin: 22px auto 18px; border-radius: 18px; color: #fff; background: linear-gradient(135deg, #eaf3ff, #f5efff); box-shadow: 0 16px 42px #31406d24; }
+        .hero-slides { display: flex; width: 100%; position: relative; transition: transform .75s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+        .hero-slide { display: block; flex: 0 0 50%; width: 50%; height: auto; object-fit: contain; background: linear-gradient(135deg, #eaf3ff, #f5efff); opacity: .48; transform: scale(.94); transition: opacity .65s ease, transform .65s ease; }
+        .hero-slide.is-active { opacity: 1; transform: scale(1); }
+        .hero-slide.is-active + .hero-slide { background: #eef0f5; }
+        .hero-controls { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+        .hero-control { position: absolute; top: 50%; width: 46px; height: 46px; display: grid; place-items: center; transform: translateY(-50%); border: 0; border-radius: 50%; background: #f56820; color: #fff; font-size: 1.7rem; font-weight: 800; line-height: 1; box-shadow: 0 7px 18px #1b0c0650; cursor: pointer; pointer-events: auto; transition: transform .16s ease, background .16s ease; }
+        .hero-control:hover { background: #dc510e; transform: translateY(-50%) scale(1.08); }
+        .hero-control:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .hero-control-prev { left: 16px; }
+        .hero-control-next { right: 16px; }
+        .hero::before { content: none; }
+        .hero-content { display: none; }
+        .hero-kicker { display: inline-flex; align-items: center; padding: .4rem .7rem; border: 1px solid #ffffff50; border-radius: 999px; background: #f56820; color: #fff; font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; backdrop-filter: blur(8px); }
+        .hero h1 { max-width: 650px; font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 1.07; font-weight: 800; letter-spacing: -.04em; }
+        .hero p { max-width: 520px; color: #edf3fa; font-size: 1.08rem; line-height: 1.7; }
+        .hero .btn { padding: .8rem 1.2rem; border: 0; border-radius: 10px; background: #f56820; color: #fff; font-size: .98rem; font-weight: 800; box-shadow: 0 8px 24px #32100550; transition: transform .16s ease, box-shadow .16s ease; }
+        .hero .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px #081c3570; }
+        .hero-note { position: absolute; right: 12px; bottom: 24px; padding: 14px 18px; max-width: 290px; border: 1px solid #ffffff30; border-left: 3px solid #f56820; border-radius: 10px; background: rgba(30, 30, 30, .82); font-size: .88rem; line-height: 1.55; backdrop-filter: blur(12px); }
+        .benefit-row { border-bottom: 1px solid #e8ebf1; background: rgba(255,255,255,.86); backdrop-filter: blur(12px); }
+        .benefit { min-height: 84px; display: flex; align-items: center; gap: 12px; color: var(--shop-muted); font-size: .88rem; }
+        .benefit small { font-size: .78rem; }
+        .benefit-icon { width: 38px; height: 38px; display: inline-grid; place-items: center; flex: 0 0 auto; border-radius: 12px; background: linear-gradient(145deg, #e8f3ff, #f0eaff); color: #3f67ce; font-size: .9rem; font-weight: 800; }
+        .quick-links { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin: 18px auto 0; }
+        .quick-link { min-height: 116px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px 10px; border: 1px solid #e7eaf1; border-radius: 14px; background: rgba(255,255,255,.92); color: #3d4655; font-size: .78rem; font-weight: 800; text-align: center; text-decoration: none; text-transform: uppercase; box-shadow: 0 6px 18px #34436b0b; transition: transform .16s ease, box-shadow .16s ease, color .16s ease; }
+        .quick-link:hover { transform: translateY(-4px); color: #f56820; box-shadow: 0 12px 26px #34436b16; }
+        .quick-link-icon { width: 54px; height: 54px; display: grid; place-items: center; border: 1px solid #e6e9ef; border-radius: 50%; background: #fff; color: #f56820; font-size: 1.45rem; font-weight: 800; box-shadow: 0 5px 14px #34436b12; }
+        .quick-link-icon svg { width: 29px; height: 29px; fill: currentColor; }
+        .section-kicker { color: var(--shop-blue); font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+        .section-heading { color: var(--shop-blue-dark); font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: -.03em; }
+        .category-link { min-height: 104px; display: flex; flex-direction: column; justify-content: center; padding: 15px 18px; border: 1px solid #e6e9f0; border-top: 3px solid var(--category-accent, var(--shop-blue)); border-radius: 12px; background: rgba(255,255,255,.92); color: var(--shop-ink); font-size: 1rem; font-weight: 750; text-decoration: none; box-shadow: 0 6px 18px #34436b0b; transition: background .16s ease, transform .16s ease, box-shadow .16s ease; }
+        .category-link:hover { transform: translateY(-3px); background: #fff; color: var(--shop-blue); box-shadow: 0 10px 24px #102b4c12; }
+        .category-link span { margin-top: 5px; color: var(--shop-muted); font-size: .8rem; font-weight: 500; }
+        .shop-intro { position: relative; overflow: hidden; border: 1px solid #dce3f4; border-left: 4px solid #4a66d8; border-radius: 14px !important; background: linear-gradient(110deg, #edf5ff, #f8efff); }
+        .shop-intro::after { content: ""; position: absolute; top: -62px; right: 8%; width: 150px; height: 150px; border: 24px solid #ffffff70; border-radius: 50%; pointer-events: none; }
+        .shop-intro > * { position: relative; z-index: 1; }
+        .product-card { overflow: hidden; border: 1px solid #e5e8ef; border-radius: 14px; background: rgba(255,255,255,.94); box-shadow: 0 8px 22px #31406d10; transition: transform .2s ease, box-shadow .2s ease; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px #102b4c18; }
+        .product-image { height: 180px; object-fit: contain; background: linear-gradient(145deg, #f2f6fa, #f9fbfd); padding: 14px; transition: transform .25s ease; }
+        .product-card:hover .product-image { transform: scale(1.035); }
+        .product-name { min-height: 3rem; font-size: 1rem; line-height: 1.4; font-weight: 750; }
+        .product-card .text-danger { color: #d94f4f !important; }
+        .product-card .btn { min-height: 38px; border-radius: 8px; font-size: .85rem; font-weight: 700; transition: transform .16s ease, background .16s ease; }
+        .product-card .btn:hover { transform: translateY(-1px); }
+        .shop-footer { background: linear-gradient(110deg, #101727, #273564 58%, #513268); color: #fff; }
         .shop-footer a { color: #fff; }
         .shop-footer a:hover { color: #d7e7ff; }
-        .pagination .page-link { color: var(--shop-blue); }
+        .pagination .page-link { margin: 0 2px; border-color: var(--shop-line); border-radius: 8px !important; color: var(--shop-blue); }
         .pagination .active .page-link { background: var(--shop-blue); border-color: var(--shop-blue); color: #fff; }
-        @media (max-width: 767.98px) { .hero, .hero-content { min-height: 370px; } .hero h1 { font-size: 3rem; } .hero-note { display: none; } .benefit { min-height: 64px; } }
-        @media (max-width: 575.98px) { body { font-size: 16px; } .hero h1 { font-size: 2.35rem; } .product-image { height: 150px; } .site-header .container { padding-top: 12px; padding-bottom: 12px; } .shop-search { order: 3; flex-basis: 100%; max-width: none; } .section-heading { font-size: 1.75rem; } }
+        @media (max-width: 767.98px) { .container { max-width: 100%; } .hero { width: calc(100% - 24px); margin: 12px auto; border-radius: 10px; } .benefit { min-height: 72px; } .product-image { height: 165px; } }
+        @media (max-width: 991.98px) { .quick-links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (max-width: 575.98px) { body { font-size: 15px; } .hero { width: calc(100% - 16px); margin: 8px auto; border-radius: 8px; } .hero-control { width: 38px; height: 38px; font-size: 1.35rem; } .hero-control-prev { left: 10px; } .hero-control-next { right: 10px; } .quick-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .quick-link { min-height: 104px; font-size: .72rem; } .quick-link-icon { width: 48px; height: 48px; } .product-image { height: 138px; padding: 10px; } .product-card .card-body { padding: .75rem; } .product-name { font-size: .9rem; } .product-card .btn { min-height: 34px; font-size: .76rem; } .site-header .container { padding-top: 12px; padding-bottom: 12px; } .shop-search { order: 3; flex-basis: 100%; max-width: none; } .section-heading { font-size: 1.75rem; } .category-link { min-height: 96px; padding: 12px; font-size: .9rem; } .category-link span { font-size: .73rem; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
     </style>
 </head>
 <body>
@@ -93,14 +119,14 @@ unset($_SESSION['thongbao_gio_hang']);
     </div>
     <header class="site-header">
         <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3 py-2">
-            <a class="d-flex align-items-center gap-2 text-decoration-none" href="banhang.php" aria-label="Ba Tê - Trang chủ">
-                <span class="brand-mark">BT</span><span class="brand-name">Ba Tê</span>
+            <a class="d-flex align-items-center gap-2 text-decoration-none" href="banhang.php" aria-label="iPhone House - Trang chủ">
+                <span class="brand-mark">iP</span><span class="brand-name">iPhone House</span>
             </a>
             <nav class="shop-nav d-none d-lg-flex align-items-center gap-4" aria-label="Điều hướng chính">
                 <a href="banhang.php">Trang chủ</a>
                 <a href="#danh-muc">Danh mục</a>
-                <a href="#san-pham">Học tập</a>
-                <a href="#san-pham">Văn phòng</a>
+                <a href="#san-pham">iPhone</a>
+                <a href="#danh-muc">Dòng máy</a>
             </nav>
             <form class="input-group shop-search flex-grow-1" id="formTimKiem" method="GET" action="banhang.php">
                 <input class="form-control" id="tuKhoa" name="q" value="<?php echo e($tuKhoa); ?>" placeholder="Tìm sản phẩm bạn cần" aria-label="Tìm sản phẩm">
@@ -112,7 +138,11 @@ unset($_SESSION['thongbao_gio_hang']);
             </a>
             <?php if (laAdmin()): ?>
                 <a class="btn btn-sm btn-outline-primary" href="index.php">Quản lý</a>
+                <a class="btn btn-sm btn-outline-primary" href="quan_ly_don_hang.php">Đơn hàng</a>
                 <a class="btn btn-sm btn-outline-primary" href="quan_ly_nguoi_dung.php">Người dùng</a>
+            <?php endif; ?>
+            <?php if (daDangNhap() && !laAdmin()): ?>
+                <a class="btn btn-sm btn-outline-primary" href="don_hang_cua_toi.php">Đơn hàng của tôi</a>
             <?php endif; ?>
             <?php if (daDangNhap()): ?>
                 <span class="small text-secondary"><?php echo e($_SESSION['ho_ten'] ?? ''); ?></span>
@@ -128,44 +158,95 @@ unset($_SESSION['thongbao_gio_hang']);
     </header>
 
     <main>
-        <section class="hero">
+        <section class="hero" aria-label="Khuyến mãi iPhone mới nhất">
+            <div class="hero-slides" aria-hidden="true">
+                <img class="hero-slide" src="uploads/iphone-banner-15.png" alt="" width="1365" height="768" decoding="async" draggable="false">
+                <img class="hero-slide is-active" src="uploads/iphone-banner-16.png" alt="" width="1365" height="768" decoding="async" draggable="false">
+                <img class="hero-slide" src="uploads/iphone-banner-17.png" alt="" width="1365" height="768" decoding="async" draggable="false">
+                <img class="hero-slide" src="uploads/iphone-banner-18.png" alt="" width="1365" height="768" decoding="async" draggable="false">
+            </div>
+            <div class="hero-controls">
+                <button class="hero-control hero-control-prev" type="button" aria-label="Ảnh trước">&#8249;</button>
+                <button class="hero-control hero-control-next" type="button" aria-label="Ảnh tiếp theo">&#8250;</button>
+            </div>
             <div class="container hero-content">
-                <span class="hero-kicker mb-3">Một góc bàn, nhiều cảm hứng</span>
-                <h1 class="mb-3">Bắt đầu từ trang giấy trắng.</h1>
-                <p class="mb-4">Tìm những món đồ học tập và văn phòng phẩm đồng hành cùng ý tưởng mới mỗi ngày.</p>
-                <a class="btn btn-light text-primary" href="#san-pham">Khám phá sản phẩm <span aria-hidden="true">&rarr;</span></a>
-                <div class="hero-note"><strong>Gọn gàng hơn mỗi ngày</strong><br>Chọn đúng món nhỏ, tạo khác biệt lớn cho góc học tập.</div>
+                <span class="hero-kicker mb-3">Cửa hàng iPhone chính hãng</span>
+                <h1 class="mb-3">iPhone phù hợp với bạn.</h1>
+                <p class="mb-4">Khám phá iPhone chính hãng, giá rõ ràng và ưu đãi hấp dẫn cho mọi nhu cầu.</p>
+                <a class="btn btn-light text-primary" href="#san-pham">Xem iPhone <span aria-hidden="true">&rarr;</span></a>
+                <div class="hero-note"><strong>Bảo hành chính hãng</strong><br>Hỗ trợ kiểm tra máy, tư vấn cấu hình và giao hàng tận nơi.</div>
             </div>
         </section>
 
         <section class="benefit-row" aria-label="Quyền lợi mua sắm">
             <div class="container row row-cols-2 row-cols-lg-4 g-0 mx-auto">
-                <div class="col"><div class="benefit"><span class="benefit-icon">01</span><span><strong class="d-block text-dark">Đặt hàng thuận tiện</strong><small>Gửi yêu cầu trong vài bước</small></span></div></div>
-                <div class="col"><div class="benefit"><span class="benefit-icon">02</span><span><strong class="d-block text-dark">Sản phẩm chính hãng</strong><small>Chọn lọc cho mỗi ngày</small></span></div></div>
-                <div class="col"><div class="benefit"><span class="benefit-icon">03</span><span><strong class="d-block text-dark">Giá rõ ràng</strong><small>Dễ dàng chọn theo ngân sách</small></span></div></div>
-                <div class="col"><div class="benefit"><span class="benefit-icon">04</span><span><strong class="d-block text-dark">Hỗ trợ tận tình</strong><small>Liên hệ khi bạn cần giúp đỡ</small></span></div></div>
+                <div class="col"><div class="benefit"><span class="benefit-icon">01</span><span><strong class="d-block text-dark">iPhone chính hãng</strong><small>Tem bảo hành đầy đủ</small></span></div></div>
+                <div class="col"><div class="benefit"><span class="benefit-icon">02</span><span><strong class="d-block text-dark">Giá minh bạch</strong><small>Không phí ẩn khi mua</small></span></div></div>
+                <div class="col"><div class="benefit"><span class="benefit-icon">03</span><span><strong class="d-block text-dark">Giao hàng nhanh</strong><small>Đóng gói cẩn thận</small></span></div></div>
+                <div class="col"><div class="benefit"><span class="benefit-icon">04</span><span><strong class="d-block text-dark">Tư vấn kỹ thuật</strong><small>Chọn máy theo nhu cầu</small></span></div></div>
             </div>
         </section>
 
-        <section class="container py-5" id="danh-muc">
+        <section class="container" aria-label="Liên kết nhanh">
+            <div class="quick-links">
+                <a class="quick-link" href="bang_gia_iphone.php">
+                    <span class="quick-link-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 2.8 10L10 2.8a2 2 0 0 1 2.8 0l7.8 7.8a2 2 0 0 1 0 2.8ZM7.2 8.2a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6Z"/></svg>
+                    </span>
+                    Bảng giá iPhone
+                </a>
+                <a class="quick-link" href="bao_hanh.php">
+                    <span class="quick-link-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 2 21 6v5c0 5.2-3.7 9.9-9 11-5.3-1.1-9-5.8-9-11V6l9-4Zm-1 14.2 6.2-6.2-1.4-1.4-4.8 4.8-2.2-2.2-1.4 1.4 3.6 3.6Z"/></svg>
+                    </span>
+                    Bảo hành
+                </a>
+                <a class="quick-link" href="thu_cu_len_doi.php">
+                    <span class="quick-link-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M3 5h8v14H3V5Zm10 4h8v10h-8V9ZM5 7h4v10H5V7Zm10 4h4v6h-4v-6ZM5 2h6v2H5V2Zm10 2h6v2h-6V4Z"/></svg>
+                    </span>
+                    Thu cũ lên đời
+                </a>
+                <a class="quick-link" href="hau_mai.php">
+                    <span class="quick-link-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7v3H3v8h6v-8H6v-3a6 6 0 0 1 12 0v3h-3v8h6v-8h-2V9a7 7 0 0 0-7-7Z"/></svg>
+                    </span>
+                    Hậu mãi
+                </a>
+                <a class="quick-link" href="tiktok.php">
+                    <span class="quick-link-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M16.4 2c.3 2.1 1.5 3.4 3.6 3.6v3.1a8.3 8.3 0 0 1-3.6-1v6.4a5.9 5.9 0 1 1-5.1-5.8v3.2a2.8 2.8 0 1 0 2 2.7V2h3.1Z"/></svg>
+                    </span>
+                    Kênh TikTok
+                </a>
+                <a class="quick-link" href="zalo.php">
+                    <span class="quick-link-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.8 2 10.5c0 2.7 1.5 5.1 3.9 6.7L5 22l5-2.7c.7.1 1.3.2 2 .2 5.5 0 10-3.8 10-8.5S17.5 2 12 2Zm-4.4 10.9-1.1-1.3 3.2-3.7H6.7V6.6h5.7v1.2l-3.2 3.7h3.4v1.3H7.6Zm9.1 0h-4.9v-1.2l3.2-4.1h-3.2V6.6h5v1.2l-3.2 4.1h3.1v1.2Z"/></svg>
+                    </span>
+                    Liên hệ Zalo
+                </a>
+            </div>
+        </section>
+
+        <section class="container py-4" id="danh-muc">
             <div class="mb-3">
                 <span class="section-kicker">Chọn theo nhu cầu</span>
                 <h2 class="section-heading mb-1">Bạn cần gì hôm nay?</h2>
-                <p class="text-secondary mb-0">Những món thiết yếu cho học tập, làm việc và mọi ý tưởng mới.</p>
+                <p class="text-secondary mb-0">Chọn dòng máy phù hợp với công việc, giải trí và ngân sách.</p>
             </div>
             <div class="row row-cols-2 row-cols-lg-4 g-3 mt-1">
-                <div class="col"><a class="category-link" style="--category-accent:#e57058" href="banhang.php?q=<?php echo rawurlencode('bút'); ?>">Bút viết<span>Tìm bút cho nét chữ của bạn &rarr;</span></a></div>
-                <div class="col"><a class="category-link" style="--category-accent:#3f8f83" href="banhang.php?q=<?php echo rawurlencode('tập'); ?>">Sổ tay &amp; tập<span>Ghi lại điều đáng nhớ &rarr;</span></a></div>
-                <div class="col"><a class="category-link" style="--category-accent:#d39a45" href="banhang.php?q=<?php echo rawurlencode('compa'); ?>">Dụng cụ học tập<span>Sẵn sàng cho giờ học &rarr;</span></a></div>
-                <div class="col"><a class="category-link" style="--category-accent:#6984bb" href="banhang.php?q=<?php echo rawurlencode('combo'); ?>">Đồ dùng văn phòng<span>Giữ góc làm việc ngăn nắp &rarr;</span></a></div>
+                <div class="col"><a class="category-link" style="--category-accent:#e57058" href="banhang.php?q=<?php echo rawurlencode('iPhone 15'); ?>">iPhone 15<span>Đón đầu công nghệ &rarr;</span></a></div>
+                <div class="col"><a class="category-link" style="--category-accent:#3f8f83" href="banhang.php?q=<?php echo rawurlencode('iPhone 14'); ?>">iPhone 14<span>Hiệu năng ổn định &rarr;</span></a></div>
+                <div class="col"><a class="category-link" style="--category-accent:#d39a45" href="banhang.php?q=<?php echo rawurlencode('iPhone 13'); ?>">iPhone 13<span>Giá trị bền bỉ &rarr;</span></a></div>
+                <div class="col"><a class="category-link" style="--category-accent:#6984bb" href="banhang.php?q=<?php echo rawurlencode('iPhone'); ?>">Tất cả iPhone<span>Xem toàn bộ dòng máy &rarr;</span></a></div>
             </div>
         </section>
 
-        <section class="container pb-5" id="san-pham">
+        <section class="container pb-4" id="san-pham">
         <div class="shop-intro rounded p-4 mb-4">
-            <span class="section-kicker">Ba Tê tuyển chọn</span>
-            <h2 class="h2 mb-1">Sản phẩm dành cho mỗi ngày</h2>
-            <p class="mb-0">Chọn món bạn cần, thêm vào giỏ và đặt hàng khi đã sẵn sàng.</p>
+            <span class="section-kicker">iPhone House tuyển chọn</span>
+            <h2 class="h2 mb-1">iPhone dành cho mọi nhu cầu</h2>
+            <p class="mb-0">Chọn iPhone bạn yêu thích, thêm vào giỏ và đặt hàng khi đã sẵn sàng.</p>
         </div>
         <?php if ($thongBaoGioHang !== ''): ?>
             <div class="alert alert-success" role="status"><?php echo e($thongBaoGioHang); ?></div>
@@ -198,8 +279,8 @@ unset($_SESSION['thongbao_gio_hang']);
     <footer class="shop-footer mt-4 py-4">
         <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <div>
-                <h2 class="h5 mb-1">Ba Tê</h2>
-                <p class="mb-0">Cảm ơn bạn đã mua sắm tại cửa hàng.</p>
+                <h2 class="h5 mb-1">iPhone House</h2>
+                <p class="mb-0">iPhone chính hãng, phục vụ tận tâm.</p>
             </div>
             <div>
                 <span class="fw-semibold">Liên hệ:</span>
@@ -214,6 +295,63 @@ unset($_SESSION['thongbao_gio_hang']);
         var danhSach = document.getElementById('danhSachSanPham');
         var phanTrang = document.getElementById('phanTrang');
         var trangHienTai = <?php echo (int) $trangHienTai; ?>;
+        var heroTrack = document.querySelector('.hero-slides');
+        var heroSlides = Array.prototype.slice.call(document.querySelectorAll('.hero-slide'));
+        var heroPrevButton = document.querySelector('.hero-control-prev');
+        var heroNextButton = document.querySelector('.hero-control-next');
+        var heroSlideIndex = 1;
+        var heroSlideCount = heroSlides.length;
+
+        if (heroSlideCount > 1) {
+            var firstHeroSlideClone = heroSlides[0].cloneNode(true);
+            var secondHeroSlideClone = heroSlides[1].cloneNode(true);
+            firstHeroSlideClone.removeAttribute('draggable');
+            secondHeroSlideClone.removeAttribute('draggable');
+            firstHeroSlideClone.setAttribute('aria-hidden', 'true');
+            secondHeroSlideClone.setAttribute('aria-hidden', 'true');
+            heroTrack.appendChild(firstHeroSlideClone);
+            heroTrack.appendChild(secondHeroSlideClone);
+            heroSlides.push(firstHeroSlideClone);
+            heroSlides.push(secondHeroSlideClone);
+        }
+
+        function hienThiHero(trang) {
+            heroSlideIndex = trang;
+            heroTrack.style.transform = 'translateX(' + (25 - heroSlideIndex * 50) + '%)';
+            heroSlides.forEach(function (slide, index) {
+                slide.classList.toggle('is-active', index === heroSlideIndex);
+            });
+        }
+
+        if (heroSlides.length > 1) {
+            hienThiHero(heroSlideIndex);
+            heroTrack.addEventListener('transitionend', function (event) {
+                if (event.target !== heroTrack || event.propertyName !== 'transform') {
+                    return;
+                }
+                if (heroSlideIndex !== heroSlideCount) {
+                    return;
+                }
+                heroTrack.style.transition = 'none';
+                heroTrack.style.transform = 'translateX(-25%)';
+                heroSlideIndex = 0;
+                heroSlides.forEach(function (slide, index) {
+                    slide.classList.toggle('is-active', index === heroSlideIndex);
+                });
+                void heroTrack.offsetWidth;
+                heroTrack.style.transition = '';
+            });
+            window.setInterval(function () {
+                hienThiHero(heroSlideIndex + 1);
+            }, 5000);
+        }
+
+        heroPrevButton.addEventListener('click', function () {
+            hienThiHero((heroSlideIndex - 1 + heroSlideCount) % heroSlideCount);
+        });
+        heroNextButton.addEventListener('click', function () {
+            hienThiHero(heroSlideIndex + 1);
+        });
 
         function timSanPham(trang) {
             trangHienTai = trang || 1;

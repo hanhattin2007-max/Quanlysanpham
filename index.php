@@ -10,14 +10,14 @@ $results = $conn->query('SELECT * FROM SanPham ORDER BY MaSP');
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>Quản lý Sản phẩm - Thi Giữa Kỳ Web</title>
+    <title>Quản lý điện thoại | NovaPhone</title>
     <!-- Nhúng Bootstrap 5 để làm giao diện nhanh, đẹp -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
     <?php include 'thanh_dau.php'; ?>
     <div class="container mt-5">
-        <h2 class="text-center mb-4 text-primary">QUẢN LÝ SẢN PHẨM VĂN PHÒNG PHẨM</h2>
+        <h2 class="text-center mb-4 text-primary">QUẢN LÝ ĐIỆN THOẠI</h2>
 
         <?php if ($thongbao !== null): ?>
             <div class="alert alert-<?php echo e($thongbao['loai']); ?> alert-dismissible fade show" role="alert">
@@ -29,6 +29,7 @@ $results = $conn->query('SELECT * FROM SanPham ORDER BY MaSP');
             <h4 class="mb-0">Danh Sách Sản Phẩm</h4>
             <div class="d-flex gap-2">
                 <a href="doanh_so.php" class="btn btn-outline-primary">Doanh số bán hàng</a>
+                <a href="quan_ly_don_hang.php" class="btn btn-outline-primary">Quản lý đơn hàng</a>
                 <a href="sanpham_them.php" class="btn btn-success">Thêm sản phẩm</a>
             </div>
         </div>

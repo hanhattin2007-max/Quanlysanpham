@@ -26,7 +26,8 @@ if (!$product) {
     chuyenTrangChu('Không tìm thấy sản phẩm cần sửa.', 'danger');
 }
 
-$image = taiAnhSanPham($product['HinhAnh'] ?? '');
+$xoaAnh = isset($_POST['xoa_anh']) && $_POST['xoa_anh'] === '1';
+$image = $xoaAnh ? '' : taiAnhSanPham($product['HinhAnh'] ?? '');
 $stmt = $conn->prepare('UPDATE SanPham SET TenSP = ?, SoLuong = ?, DonGia = ?, HinhAnh = ? WHERE MaSP = ?');
 $stmt->bind_param('sidss', $name, $quantity, $price, $image, $id);
 

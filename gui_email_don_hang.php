@@ -14,7 +14,7 @@ function guiEmailThongBaoDonHang($conn, $maDonHang, &$loi)
     }
 
     $cacEmailAdmin = $cauHinh['recipient_emails']
-        ?? [$cauHinh['recipient_email'] ?? 'trungtt.25ite@vku.udn.vn'];
+        ?? [$cauHinh['recipient_email'] ?? 'hanhattin2007@gmail.com'];
     $taiKhoanGmail = $cauHinh['sender_email'] ?? (getenv('GMAIL_SMTP_USERNAME') ?: 'trungtt.25ite@vku.udn.vn');
     $matKhauUngDung = $cauHinh['app_password'] ?? '';
     if (!is_string($matKhauUngDung) || trim($matKhauUngDung) === '') {
@@ -93,11 +93,11 @@ function guiEmailThongBaoDonHang($conn, $maDonHang, &$loi)
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
     $mail->Port = 587;
     $mail->Timeout = 15;
-    $mail->setFrom($taiKhoanGmail, 'Ba Tê - Thông báo đơn hàng');
+    $mail->setFrom($taiKhoanGmail, 'NovaPhone - Thông báo đơn hàng');
     foreach ($cacEmailAdmin as $emailAdmin) {
         $mail->addAddress($emailAdmin);
     }
-    $mail->Subject = 'Đơn hàng mới ' . $maHienThi . ' - Ba Tê';
+    $mail->Subject = 'Đơn hàng mới ' . $maHienThi . ' - NovaPhone';
     $mail->isHTML(true);
     $mail->Body = '<div style="font-family:Arial,sans-serif;color:#1d2b3b;max-width:680px;margin:auto">'
         . '<h2 style="color:#164a91">Có đơn hàng mới</h2>'
